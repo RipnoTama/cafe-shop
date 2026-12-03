@@ -10,7 +10,7 @@ public class CustomerSpawner : MonoBehaviour
     public Transform exitPoint;
 
     [Header("Pengaturan")]
-    public Vector2 queueSpacing = new Vector2(-1.2f, 0f); // arah antrean ke belakang
+    public Vector2 queueSpacing = new Vector2(2f, 0f); // arah antrean ke belakang
     public float spawnInterval = 8f;
     public int maxQueue = 4;
 
