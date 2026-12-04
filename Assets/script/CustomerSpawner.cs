@@ -10,7 +10,7 @@ public class CustomerSpawner : MonoBehaviour
     public Transform exitPoint;
 
     [Header("Pengaturan")]
-    public Vector2 queueSpacing = new Vector2(2f, 0f); // arah antrean ke belakang
+    public Vector2 queueSpacing = new Vector2(-1.2f, 0f); // arah antrean ke belakang
     public float spawnInterval = 8f;
     public int maxQueue = 4;
 
@@ -52,8 +52,9 @@ public class CustomerSpawner : MonoBehaviour
     }
 
     // Dipanggil player/UI: layani pelanggan paling depan
-    public void ServeFront(string item)
+    public bool ServeFront(string item)
     {
-        if (queue.Count > 0) queue[0].Serve(item);
+        if (queue.Count == 0) return false;
+        return queue[0].Serve(item);
     }
 }
