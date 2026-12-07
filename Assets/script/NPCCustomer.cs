@@ -89,7 +89,7 @@ public class NPCCustomer : MonoBehaviour
                 MoveTo(targetPos);
                 patienceLeft -= Time.deltaTime;
                 UpdateWaitingFace();
-                if (patienceLeft <= 0f) Leave(false);
+                if (patienceLeft <= 0f) Leave(false, "Lama banget...");
                 break;
 
             case State.Leaving:
@@ -147,16 +147,12 @@ public class NPCCustomer : MonoBehaviour
         {
             Debug.Log("Pesanan benar! +uang");
             // GameManager.Instance.AddMoney(10);
-            Leave(true);
+            Leave(true, "Terima kasih!");
         }
         else
         {
-            orderText.text = "Bukan itu pesananku!";
-            showingWrong = true;
-            Face("Wrong", wrongSprite);
-            PlaySfx(wrongSfx);
-            CancelInvoke(nameof(EndWrong));
-            Invoke(nameof(EndWrong), 1.5f);
+            Debug.Log("Pesanan salah! NPC marah dan pergi.");
+            Leave(false, "Bukan itu pesananku!");
         }
         return true;
     }
@@ -167,12 +163,12 @@ public class NPCCustomer : MonoBehaviour
         if (state == State.Waiting) ShowOrderText();
     }
 
-    void Leave(bool happy)
+    void Leave(bool happy, string pesanKeluar)
     {
         CancelInvoke(nameof(EndWrong));
         showingWrong = false;
 
-        orderText.text = happy ? "Terima kasih!" : "Lama banget...";
+        orderText.text = pesanKeluar;
         if (orderIcon != null) orderIcon.gameObject.SetActive(false);
         Face(happy ? "Happy" : "Angry", happy ? happySprite : angrySprite);
         PlaySfx(happy ? happySfx : angrySfx);
