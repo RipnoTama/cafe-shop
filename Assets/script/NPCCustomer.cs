@@ -1,13 +1,12 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 [Serializable]
 public class DrinkOption
 {
     public string name;    // harus sama dengan nama resep: Espresso, Americano, Latte
-    public Sprite icon;    // gambar minuman di balon (opsional)
+    public Sprite icon;    // gambar minuman di balon
 }
 
 public class NPCCustomer : MonoBehaviour
@@ -16,13 +15,11 @@ public class NPCCustomer : MonoBehaviour
 
     [Header("Referensi")]
     public GameObject bubble;
-    public TextMeshProUGUI orderText;
-    public Image orderIcon;              // gambar minuman di balon (opsional)
+    public GameObject orderIcon;         // Otomatis terisi saat game mulai!
     public SpriteRenderer body;
 
     [Header("Animasi (isi Animator ATAU gambar di bawah)")]
     public Animator animator;
-    // Nama state: Idle, Walk, Order, Impatient, Wrong, Happy, Angry
 
     [Header("Gambar ekspresi (cadangan jika tanpa Animator)")]
     public Sprite idleSprite;
@@ -42,7 +39,7 @@ public class NPCCustomer : MonoBehaviour
     [Header("Pengaturan")]
     public float moveSpeed = 2f;
     public float patienceTime = 30f;
-    public bool artFacesRight = true;    // centang jika gambar aslinya menghadap kanan
+    public bool artFacesRight = true;
     public DrinkOption[] menu = new DrinkOption[]
     {
         new DrinkOption { name = "Espresso" },
@@ -61,14 +58,21 @@ public class NPCCustomer : MonoBehaviour
     public float patienceLeft;
 
     bool hasOrdered;
-    bool showingWrong;
     string currentAnim;
 
     void Start()
     {
         if (body == null) body = GetComponentInChildren<SpriteRenderer>();
         if (animator == null) animator = GetComponent<Animator>();
-        bubble.SetActive(false);
+
+        // Otomatis mencari objek OrderIcon di dalam Canvas/bubble tanpa perlu drag-and-drop!
+        if (orderIcon == null)
+        {
+            Transform found = transform.Find("Canvas/bubble/OrderIcon");
+            if (found != null) orderIcon = found.gameObject;
+        }
+
+        if (bubble != null) bubble.SetActive(false);
         patienceLeft = patienceTime;
         Face("Idle", idleSprite);
     }
@@ -89,7 +93,7 @@ public class NPCCustomer : MonoBehaviour
                 MoveTo(targetPos);
                 patienceLeft -= Time.deltaTime;
                 UpdateWaitingFace();
-                if (patienceLeft <= 0f) Leave(false, "Lama banget...");
+                if (patienceLeft <= 0f) Leave(false);
                 break;
 
             case State.Leaving:
@@ -102,7 +106,7 @@ public class NPCCustomer : MonoBehaviour
     {
         float dx = target.x - transform.position.x;
         if (Mathf.Abs(dx) > 0.01f && body != null)
-            body.flipX = artFacesRight ? dx < 0f : dx > 0f;   // hadap sesuai arah jalan
+            body.flipX = artFacesRight ? dx < 0f : dx > 0f;
 
         transform.position = Vector3.MoveTowards(
             transform.position, target, moveSpeed * Time.deltaTime);
@@ -115,65 +119,53 @@ public class NPCCustomer : MonoBehaviour
 
         DrinkOption pick = menu[UnityEngine.Random.Range(0, menu.Length)];
         currentOrder = pick.name;
-        ShowOrderText();
 
         if (orderIcon != null)
         {
-            orderIcon.sprite = pick.icon;
-            orderIcon.gameObject.SetActive(pick.icon != null);
+            Image uiImg = orderIcon.GetComponent<Image>();
+            SpriteRenderer sr = orderIcon.GetComponent<SpriteRenderer>();
+
+            if (uiImg != null) uiImg.sprite = pick.icon;
+            else if (sr != null) sr.sprite = pick.icon;
+
+            orderIcon.SetActive(pick.icon != null);
         }
 
-        bubble.SetActive(true);
+        if (bubble != null) bubble.SetActive(true);
         state = State.Waiting;
         Face("Order", orderSprite);
     }
 
-    void ShowOrderText() => orderText.text = "Satu " + currentOrder + ", ya!";
-
     void UpdateWaitingFace()
     {
-        if (showingWrong) return;
         bool impatient = patienceLeft / patienceTime < impatientAt;
         Face(impatient ? "Impatient" : "Order",
              impatient ? impatientSprite : orderSprite);
     }
 
-    // Dipanggil CustomerSpawner saat gelas diberikan. true = ada yang menerima
     public bool Serve(string servedItem)
     {
         if (state != State.Waiting) return false;
 
         if (servedItem == currentOrder)
         {
-            Debug.Log("Pesanan benar! +uang");
-            // GameManager.Instance.AddMoney(10);
-            Leave(true, "Terima kasih!");
+            Debug.Log("Pesanan benar!");
+            Leave(true);
         }
         else
         {
             Debug.Log("Pesanan salah! NPC marah dan pergi.");
-            Leave(false, "Bukan itu pesananku!");
+            Leave(false);
         }
         return true;
     }
 
-    void EndWrong()
+    void Leave(bool happy)
     {
-        showingWrong = false;
-        if (state == State.Waiting) ShowOrderText();
-    }
-
-    void Leave(bool happy, string pesanKeluar)
-    {
-        CancelInvoke(nameof(EndWrong));
-        showingWrong = false;
-
-        orderText.text = pesanKeluar;
-        if (orderIcon != null) orderIcon.gameObject.SetActive(false);
+        if (bubble != null) bubble.SetActive(false);
         Face(happy ? "Happy" : "Angry", happy ? happySprite : angrySprite);
         PlaySfx(happy ? happySfx : angrySfx);
 
-        Invoke(nameof(HideBubble), 1.5f);
         state = State.Leaving;
         onLeft?.Invoke(this);
     }
@@ -194,9 +186,7 @@ public class NPCCustomer : MonoBehaviour
 
     void PlaySfx(AudioClip clip)
     {
-       //if (clip != null && AudioManager.Instance != null)
+        //if (clip != null && AudioManager.Instance != null)
         //    AudioManager.Instance.PlaySFX(clip);
     }
-
-    void HideBubble() => bubble.SetActive(false);
 }

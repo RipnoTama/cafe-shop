@@ -1315,28 +1315,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< HEAD
-=======
---- !u!114 &722030570
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 722030569}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9eca23d57a89344385852be099333ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  customerPrefab: {fileID: 8824842826381960354, guid: 0f8da0fda4034fb49b65ed16db8063f2, type: 3}
-  spawnPoint: {fileID: 1644158800}
-  counterPoint: {fileID: 893160244}
-  exitPoint: {fileID: 463347587}
-  queueSpacing: {x: 2.7, y: 0}
-  spawnInterval: 8
-  maxQueue: 4
->>>>>>> 73a7b88ab7e8b5cf9f4a1849555762c9488de456
 --- !u!4 &722030571
 Transform:
   m_ObjectHideFlags: 0
@@ -1365,7 +1343,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   customerPrefabs:
-  - {fileID: 8555793942921114330, guid: be3faf1d347c91f4a95d7aaae9b23099, type: 3}
+  - {fileID: 8824842826381960354, guid: 0f8da0fda4034fb49b65ed16db8063f2, type: 3}
   - {fileID: 8555793942921114330, guid: bfb1bdae9ad3e0248bc87a3656a393a2, type: 3}
   - {fileID: 8555793942921114330, guid: 104e95b8a5ee0e84b8e7f2d446bdc3fc, type: 3}
   spawnPoint: {fileID: 1644158800}
@@ -1720,7 +1698,7 @@ Transform:
   m_GameObject: {fileID: 893160243}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 29.13, y: 17.43, z: 0.036983866}
+  m_LocalPosition: {x: 29.15, y: 17.72, z: 0.036983866}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2895,7 +2873,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2613417952294956092, guid: ba72f00235140f848b036848ea3af50a, type: 3}
       propertyPath: m_SortingOrder
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5643000111801166632, guid: ba72f00235140f848b036848ea3af50a, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
