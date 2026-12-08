@@ -150,6 +150,7 @@ public class NPCCustomer : MonoBehaviour
         if (servedItem == currentOrder)
         {
             Debug.Log("Pesanan benar!");
+            if (GameManager.Instance != null) GameManager.Instance.AddOrderCompleted();
             Leave(true);
         }
         else
