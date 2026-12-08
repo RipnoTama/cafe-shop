@@ -186,7 +186,7 @@ public class NPCCustomer : MonoBehaviour
 
     void PlaySfx(AudioClip clip)
     {
-        //if (clip != null && AudioManager.Instance != null)
-        //    AudioManager.Instance.PlaySFX(clip);
+        if (clip != null && AudioManager.Instance != null)
+           AudioManager.Instance.PlaySFX(clip);
     }
 }

@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CustomerSpawner : MonoBehaviour
 {
-    [Header("Referensi 3 Karakter NPC")]
-    public NPCCustomer[] customerPrefabs; // Isi Size = 3 di Inspector!
+    [Header("Referensi")]
+    public NPCCustomer[] customerPrefabs; // Isi dengan 3 prefab karakter NPC
     public Transform spawnPoint;          // tempat NPC muncul (pintu masuk)
     public Transform counterPoint;        // posisi antrean paling depan
     public Transform exitPoint;
@@ -13,24 +13,28 @@ public class CustomerSpawner : MonoBehaviour
     [Header("Pengaturan")]
     public Vector2 queueSpacing = new Vector2(-1.2f, 0f); // arah antrean ke belakang
     public float spawnInterval = 8f;
-    public int maxQueue = 4;
+    public int maxQueue = 4; // batas maksimal seluruh NPC aktif
 
     readonly List<NPCCustomer> queue = new List<NPCCustomer>();
+    readonly List<NPCCustomer> activeCustomers = new List<NPCCustomer>();
+
     float timer;
 
     void Start()
     {
-        // Langsung munculkan 1 NPC pertama saat game mulai (opsional, hapus jika ingin nunggu interval)
-        if (customerPrefabs != null && customerPrefabs.Length > 0)
-        {
-            Spawn();
-        }
+        timer = spawnInterval; // pelanggan pertama langsung muncul
     }
 
     void Update()
     {
+        // Hapus referensi NPC yang sudah dihancurkan dari daftar aktif.
+        activeCustomers.RemoveAll(npc => npc == null);
+
+        // Interval spawn tetap mengikuti pengaturan awal.
         timer += Time.deltaTime;
-        if (timer >= spawnInterval && queue.Count < maxQueue)
+
+        // Hitung juga NPC yang sedang berjalan keluar.
+        if (timer >= spawnInterval && activeCustomers.Count < maxQueue)
         {
             timer = 0f;
             Spawn();
@@ -39,19 +43,38 @@ public class CustomerSpawner : MonoBehaviour
 
     void Spawn()
     {
-        if (customerPrefabs == null || customerPrefabs.Length == 0) return;
+        // Pastikan daftar prefab sudah diisi.
+        if (customerPrefabs == null || customerPrefabs.Length == 0)
+        {
+            Debug.LogWarning("CustomerSpawner: Isi Customer Prefabs dengan prefab NPC.");
+            return;
+        }
 
-        // Pilih acak 1 dari 3 prefab NPC
-        NPCCustomer terpilih = customerPrefabs[Random.Range(0, customerPrefabs.Length)];
-        var npc = Instantiate(terpilih, spawnPoint.position, Quaternion.identity);
+        // Pilih salah satu prefab secara acak.
+        NPCCustomer selectedPrefab =
+            customerPrefabs[Random.Range(0, customerPrefabs.Length)];
+
+        if (selectedPrefab == null)
+        {
+            Debug.LogWarning("CustomerSpawner: Ada slot prefab NPC yang masih kosong.");
+            return;
+        }
+
+        var npc = Instantiate(selectedPrefab, spawnPoint.position, Quaternion.identity);
+
         npc.exitPos = exitPoint.position;
         npc.onLeft = OnCustomerLeft;
+
         queue.Add(npc);
+        activeCustomers.Add(npc);
+
         RefreshQueue();
     }
 
     void OnCustomerLeft(NPCCustomer npc)
     {
+        // NPC dikeluarkan dari antrean saat mulai pergi,
+        // tetapi tetap dihitung aktif sampai benar-benar dihancurkan.
         queue.Remove(npc);
         RefreshQueue();
     }
@@ -60,40 +83,38 @@ public class CustomerSpawner : MonoBehaviour
     {
         for (int i = 0; i < queue.Count; i++)
         {
+            if (queue[i] == null)
+                continue;
+
             queue[i].targetPos = counterPoint.position + (Vector3)(queueSpacing * i);
             queue[i].isFront = (i == 0);
         }
     }
 
-    // Dipanggil oleh GelasRacik saat kopi muncul di meja saji
-    public void SajikanKeDepanOtomatis(string namaMinuman, GameObject objekKopiDiMeja)
-    {
-        StartCoroutine(ProsesAmbilKopi(namaMinuman, objekKopiDiMeja));
-    }
-
-    IEnumerator ProsesAmbilKopi(string namaMinuman, GameObject objekKopiDiMeja)
-    {
-        // Tunggu 1 detik sesuai permintaan
-        yield return new WaitForSeconds(1f);
-
-        // Kalau ada pelanggan paling depan yang sedang menunggu pesanan
-        if (queue.Count > 0 && queue[0].state == NPCCustomer.State.Waiting)
-        {
-            // Hapus kopi dari MejaSajiPoint (diambil NPC)
-            if (objekKopiDiMeja != null)
-            {
-                Destroy(objekKopiDiMeja);
-            }
-
-            // Serahkan minuman ke NPC (otomatis cek benar/salah & jalan pergi)
-            queue[0].Serve(namaMinuman);
-        }
-    }
-
-    // Tetap dipertahankan agar kompatibel jika dipanggil skrip lain
+    // Dipanggil player/UI: layani pelanggan paling depan.
     public bool ServeFront(string item)
     {
-        if (queue.Count == 0) return false;
+        if (queue.Count == 0)
+            return false;
+
         return queue[0].Serve(item);
+    }
+
+    // Dipanggil GelasRacik.cs: ambil kopi otomatis setelah 1 detik
+    public void SajikanKeDepanOtomatis(string namaMinuman, GameObject kopiJadi)
+    {
+        StartCoroutine(ProsesSajiOtomatis(namaMinuman, kopiJadi));
+    }
+
+    IEnumerator ProsesSajiOtomatis(string namaMinuman, GameObject kopiJadi)
+    {
+        yield return new WaitForSeconds(1f);
+
+        ServeFront(namaMinuman);
+
+        if (kopiJadi != null)
+        {
+            Destroy(kopiJadi);
+        }
     }
 }
