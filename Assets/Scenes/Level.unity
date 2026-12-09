@@ -583,7 +583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d787a37a8218b2049b905c73a61f7bc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aksi: 0
+  aksi: 1
 --- !u!61 &137494168
 BoxCollider2D:
   m_ObjectHideFlags: 0
