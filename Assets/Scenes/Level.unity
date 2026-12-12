@@ -771,6 +771,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bgmSource: {fileID: 861541617}
   sfxSource: {fileID: 861541617}
+  bgmSlider: {fileID: 0}
+  sfxSlider: {fileID: 0}
 --- !u!4 &311586481
 Transform:
   m_ObjectHideFlags: 0
