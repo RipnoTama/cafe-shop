@@ -57,6 +57,7 @@ public class TombolBack2D : MonoBehaviour
         spriteRenderer.color = warnaHover;
         transform.localScale = skalaAwal * skalaHover;
 
+        AudioManager.Play(SfxType.Click);
         onKlik.Invoke();
 
         // Langsung tutup induknya (CoffeMachineView)

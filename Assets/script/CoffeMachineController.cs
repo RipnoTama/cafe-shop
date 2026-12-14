@@ -28,6 +28,7 @@ public class CoffeeMachineController : MonoBehaviour
         }
 
         coffeeMachineView.SetActive(true);
+        AudioManager.Play(SfxType.Click);
         Debug.Log("CoffeeMachineView berhasil dibuka!");
     }
 }

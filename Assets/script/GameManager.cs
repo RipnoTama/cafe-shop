@@ -101,12 +101,14 @@ public class GameManager : MonoBehaviour
     void LevelClear()
     {
         isGameOver = true;
+        AudioManager.Play(SfxType.Win);
         if (winPanel != null) winPanel.SetActive(true);
     }
 
     void GameOver()
     {
         isGameOver = true;
+        AudioManager.Play(SfxType.Lose);
         if (losePanel != null) losePanel.SetActive(true);
     }
 

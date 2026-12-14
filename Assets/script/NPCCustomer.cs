@@ -31,11 +31,6 @@ public class NPCCustomer : MonoBehaviour
     [Range(0.05f, 0.9f)]
     public float impatientAt = 0.3f;
 
-    [Header("Suara reaksi (opsional)")]
-    public AudioClip happySfx;
-    public AudioClip wrongSfx;
-    public AudioClip angrySfx;
-
     [Header("Pengaturan")]
     public float moveSpeed = 2f;
     public float patienceTime = 30f;
@@ -156,16 +151,16 @@ public class NPCCustomer : MonoBehaviour
         else
         {
             Debug.Log("Pesanan salah! NPC marah dan pergi.");
-            Leave(false);
+            Leave(false, SfxType.Wrong);
         }
         return true;
     }
 
-    void Leave(bool happy)
+    void Leave(bool happy, SfxType? sfxOverride = null)
     {
         if (bubble != null) bubble.SetActive(false);
         Face(happy ? "Happy" : "Angry", happy ? happySprite : angrySprite);
-        PlaySfx(happy ? happySfx : angrySfx);
+        AudioManager.Play(sfxOverride ?? (happy ? SfxType.Happy : SfxType.Angry));
 
         state = State.Leaving;
         onLeft?.Invoke(this);
@@ -185,9 +180,4 @@ public class NPCCustomer : MonoBehaviour
         }
     }
 
-    void PlaySfx(AudioClip clip)
-    {
-        if (clip != null && AudioManager.Instance != null)
-           AudioManager.Instance.PlaySFX(clip);
-    }
 }

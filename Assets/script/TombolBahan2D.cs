@@ -24,6 +24,7 @@ public class TombolBahan2D : MonoBehaviour
     private void OnMouseUpAsButton()
     {
         transform.localScale = skalaAwal;
+        AudioManager.Play(SfxType.AddIngredient);
         if (gelasTujuan != null)
         {
             gelasTujuan.TambahBahan(namaBahan);

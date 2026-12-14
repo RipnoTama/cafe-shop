@@ -13,9 +13,6 @@ public class ClickableButton2D : MonoBehaviour
     public float pressScale = 0.92f;  // mengecil saat ditekan
     public float smooth = 12f;
 
-    [Header("Suara klik (opsional)")]
-    public AudioClip clickSfx;
-
     [Header("Saat diklik")]
     public UnityEvent onClick;
 
@@ -44,7 +41,7 @@ public class ClickableButton2D : MonoBehaviour
         targetScale = baseScale * hoverScale;
         if (Blocked) return;
 
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clickSfx);
+        AudioManager.Play(SfxType.Click);
         onClick.Invoke();
     }
 

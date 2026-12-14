@@ -90,9 +90,12 @@ public class GelasRacik : MonoBehaviour
             jumlahKopi = 0;
             jumlahAir = 0;
             jumlahSusu = 0;
+            AudioManager.Play(SfxType.DrinkFail);
             Debug.Log("Takaran salah! Coba racik ulang.");
             return;
         }
+
+        AudioManager.Play(SfxType.DrinkReady);
 
         // 1. Munculkan kopi jadi di depan meja & simpan referensinya
         GameObject kopiJadi = null;

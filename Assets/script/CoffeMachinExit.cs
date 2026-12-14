@@ -7,6 +7,7 @@ public class CoffeeMachineExit : MonoBehaviour
 
     public void CloseMachine()
     {
+        AudioManager.Play(SfxType.Click);
         Debug.Log("TOMBOL EXIT BERHASIL DIKLIK!");
 
         if (coffeeMachineView != null)

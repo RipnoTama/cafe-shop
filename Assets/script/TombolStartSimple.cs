@@ -19,6 +19,7 @@ public class TombolStartSimple : MonoBehaviour
             Vector2 posisiKlik = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             if (col.OverlapPoint(posisiKlik))
             {
+                AudioManager.Play(SfxType.Click);
                 GameManager.levelTerpilih = 0;
                 SceneManager.LoadScene(namaSceneGameplay);
             }

@@ -18,6 +18,21 @@ public class IntroSceneController : MonoBehaviour
     void Start()
     {
         waktuMulai = Time.time;
+        vp.prepareCompleted += OnPrepared;
+        vp.Prepare();
+    }
+
+    void OnPrepared(VideoPlayer source)
+    {
+        // Suara video mengikuti volume musik di setting.
+        // (Jika Audio Output Mode video = Audio Source, pasang AudioChannel bertipe Music di AudioSource itu.)
+        if (vp.audioOutputMode == VideoAudioOutputMode.Direct)
+        {
+            for (ushort i = 0; i < vp.audioTrackCount; i++)
+                vp.SetDirectAudioVolume(i, VolumeSettings.Bgm);
+        }
+
+        waktuMulai = Time.time;
         vp.Play();
     }
 

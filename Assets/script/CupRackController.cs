@@ -29,6 +29,7 @@ public class CupRackController : MonoBehaviour
             cupSpawnPoint.rotation
         );
 
+        AudioManager.Play(SfxType.CupSpawn);
         Debug.Log("Cangkir berhasil diambil!");
     }
 

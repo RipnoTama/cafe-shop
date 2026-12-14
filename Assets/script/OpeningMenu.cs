@@ -12,9 +12,6 @@ public class OpeningMenu : MonoBehaviour
     public Slider bgmSlider;
     public Slider sfxSlider;
 
-    [Header("Suara klik popup (opsional)")]
-    public AudioClip clickSfx;
-
     void Start()
     {
         ClickableButton2D.Blocked = false;
@@ -60,7 +57,7 @@ public class OpeningMenu : MonoBehaviour
     // Tombol Tutup di popup
     public void CloseSettings()
     {
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clickSfx);
+        AudioManager.Play(SfxType.Click);
         settingsPopup.SetActive(false);
         ClickableButton2D.Blocked = false;
     }

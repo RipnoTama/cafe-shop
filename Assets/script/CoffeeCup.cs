@@ -20,7 +20,6 @@ public class CoffeeCup : MonoBehaviour
     [Header("Lainnya")]
     public TextMeshProUGUI infoText;
     public CustomerSpawner spawner;
-    //public AudioClip clickSfx;
     public float fillTime = 0.8f;        // lama animasi cangkir terisi
 
     [Header("Warna bahan")]
@@ -65,8 +64,8 @@ public class CoffeeCup : MonoBehaviour
     // 1. Klik rak gelas
     public void Spawn()
     {
-        Click();
-        if (hasCup) { Hint("Gelas sudah ada di tatakan"); return; }
+        if (hasCup) { Click(); Hint("Gelas sudah ada di tatakan"); return; }
+        AudioManager.Play(SfxType.CupSpawn);
 
         hasCup = true;
         contents.Clear();
@@ -128,7 +127,6 @@ public class CoffeeCup : MonoBehaviour
     void Add(Ingredient type, Color color)
     {
         if (!hasCup || filling) return;
-        Click();
 
         if (contents.Count >= Capacity)            { Hint("Gelas sudah penuh"); return; }
         if (type == Ingredient.Coffee && contents.Count > 0)
@@ -139,6 +137,7 @@ public class CoffeeCup : MonoBehaviour
         int index = contents.Count;
         contents.Add(type);
         colors.Add(color);
+        AudioManager.Play(SfxType.AddIngredient);
         StartCoroutine(FillRoutine(index, color));
     }
 
@@ -230,6 +229,6 @@ public class CoffeeCup : MonoBehaviour
 
     void Click()
     {
-       // if (AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clickSfx);
+        AudioManager.Play(SfxType.Click);
     }
 }

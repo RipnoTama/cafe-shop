@@ -62,6 +62,8 @@ public class CustomerSpawner : MonoBehaviour
 
         var npc = Instantiate(selectedPrefab, spawnPoint.position, Quaternion.identity);
 
+        AudioManager.Play(SfxType.CustomerArrive);
+
         npc.exitPos = exitPoint.position;
         npc.onLeft = OnCustomerLeft;
 

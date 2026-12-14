@@ -10,6 +10,8 @@ public class TombolCollider : MonoBehaviour
     {
         if (GameManager.Instance == null) return;
 
+        AudioManager.Play(SfxType.Click);
+
         if (aksi == AksiTombol.NextLevel)
             GameManager.Instance.NextLevel();
         else if (aksi == AksiTombol.RetryLevel)

@@ -256,6 +256,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 45164716}
   m_CullTransparentMesh: 1
+--- !u!1 &103103528
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 103103530}
+  - component: {fileID: 103103529}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &103103529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103103528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1827952055255ab4f825bbf69e0b9d1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bgmSource: {fileID: 2004963294}
+  sfxSource: {fileID: 0}
+  sfxList:
+  - type: 0
+    clip: {fileID: 8300000, guid: 50981ea2c4131de42a521e3bc74c7dce, type: 3}
+    volume: 0.5
+  bgmSlider: {fileID: 411383468}
+  sfxSlider: {fileID: 1801735191}
+--- !u!4 &103103530
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 103103528}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.1603785, y: -0.56443644, z: -0.06568464}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &370636883
 GameObject:
   m_ObjectHideFlags: 0
@@ -863,7 +915,6 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.92
   smooth: 12
-  clickSfx: {fileID: 8300000, guid: 32472aa17d26e414ca0024ca396ace80, type: 3}
   onClick:
     m_PersistentCalls:
       m_Calls:
@@ -1127,7 +1178,6 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.92
   smooth: 12
-  clickSfx: {fileID: 8300000, guid: 32472aa17d26e414ca0024ca396ace80, type: 3}
   onClick:
     m_PersistentCalls:
       m_Calls:
@@ -1541,7 +1591,6 @@ MonoBehaviour:
   settingsPopup: {fileID: 1042548894}
   bgmSlider: {fileID: 411383468}
   sfxSlider: {fileID: 1801735191}
-  clickSfx: {fileID: 0}
 --- !u!4 &903590848
 Transform:
   m_ObjectHideFlags: 0
@@ -1992,6 +2041,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1199312224}
   m_CullTransparentMesh: 1
+--- !u!1001 &1517708010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 306708345483089665, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: 9b65e7d57abb02749bcf4127ac6a9e4a, type: 3}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 29.7573
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 16.800982
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.060162257
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2485370478453730940, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3557946009811078119, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
+      propertyPath: m_Name
+      value: SceneMusic
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 69bd19401e5f2e14d861dbb022fad577, type: 3}
 --- !u!1 &1571231651
 GameObject:
   m_ObjectHideFlags: 0
@@ -2272,7 +2382,6 @@ MonoBehaviour:
   hoverScale: 1.1
   pressScale: 0.92
   smooth: 12
-  clickSfx: {fileID: 8300000, guid: 32472aa17d26e414ca0024ca396ace80, type: 3}
   onClick:
     m_PersistentCalls:
       m_Calls:
@@ -2722,7 +2831,7 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 41ee476ff28c84a4e84ca1a5799defa8, type: 3}
+  m_audioClip: {fileID: 8300000, guid: 9b65e7d57abb02749bcf4127ac6a9e4a, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -2838,3 +2947,5 @@ SceneRoots:
   - {fileID: 1161938781}
   - {fileID: 722872219}
   - {fileID: 2004963295}
+  - {fileID: 1517708010}
+  - {fileID: 103103530}
