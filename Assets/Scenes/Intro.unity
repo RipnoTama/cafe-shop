@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 2111827170}
   - component: {fileID: 2111827169}
   - component: {fileID: 2111827173}
-  - component: {fileID: 2111827172}
+  - component: {fileID: 2111827174}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -277,19 +277,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2111827172
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2111827168}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4891d404345c0914fb23871674746d05, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  namaSceneMenu: MainMenu
 --- !u!328 &2111827173
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -308,7 +295,7 @@ VideoPlayer:
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 1
   m_AspectRatio: 2
-  m_DataSource: 0
+  m_DataSource: 1
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
   m_AudioOutputMode: 2
@@ -320,12 +307,29 @@ VideoPlayer:
   m_EnabledAudioTracks: 01
   m_DirectAudioMutes: 00
   m_ControlledAudioTrackCount: 1
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_SkipOnDrop: 1
   m_Looping: 1
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &2111827174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2111827168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae810b59e756e78488fe868e62cfdb77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  videoPlayer: {fileID: 2111827173}
+  namaFileVideo: VideoIntro.mp4
+  namaSceneTujuan: MainMenu
+  bisaSkipDenganKlikAtauTombol: 1
+  jedaSebelumBisaSkip: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
